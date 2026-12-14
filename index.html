@@ -65,6 +65,37 @@ function resetToTop(){
 const app=document.getElementById('app');
 const params = new URLSearchParams(location.search);
 const getParam=k=>params.get(k)||'';
+// GA4 Measurement Protocolへブラウザの識別情報を引き継ぐ（APIシークレットはLPに置かない）。
+// cookieはclient_idの予備取得手段。session_idをGAS側で生成しない。
+const GA4_MEASUREMENT_ID = 'G-1Q0165DB9G';
+function getGa4CookieClientId(){
+  const raw=(document.cookie.split('; ').find(x=>x.startsWith('_ga='))||'').split('=').slice(1).join('=');
+  const match=raw.match(/^GA\d+\.\d+\.(\d+\.\d+)$/);
+  return match?match[1]:'';
+}
+function getGa4CookieSessionId(){
+  const cookieName='_ga_'+GA4_MEASUREMENT_ID.replace(/^G-/,'');
+  const raw=(document.cookie.split('; ').find(x=>x.startsWith(cookieName+'='))||'').split('=').slice(1).join('=');
+  // 新形式GS2.1.s<秒>$... と旧形式GS1.1.<秒>...に対応する。
+  const gs2=raw.match(/^GS2\.\d+\.s(\d+)/);
+  const gs1=raw.match(/^GS1\.\d+\.(\d+)/);
+  return gs2?gs2[1]:gs1?gs1[1]:'';
+}
+function ga4GetValue(field,timeoutMs){
+  return new Promise(resolve=>{
+    if(typeof window.gtag!=='function'){resolve('');return;}
+    let done=false;
+    const finish=v=>{if(done)return;done=true;clearTimeout(timer);resolve(String(v==null?'':v));};
+    const timer=setTimeout(()=>finish(''),timeoutMs);
+    try{window.gtag('get',GA4_MEASUREMENT_ID,field,finish);}catch(e){finish('');}
+  });
+}
+async function getGa4Identity(){
+  const vals=await Promise.all([ga4GetValue('client_id',1500),ga4GetValue('session_id',1500)]);
+  const clientId=/^\d+\.\d+$/.test(vals[0])?vals[0]:getGa4CookieClientId();
+  const sessionId=/^\d+$/.test(vals[1])?vals[1]:getGa4CookieSessionId();
+  return {ga4_client_id:clientId,ga4_session_id:sessionId};
+}
 // SalesPort同様、fbcの時刻はCAPI送信時ではなくLP到達時刻を使用する。
 const metaLandingTime = Date.now();
 function getCookieValue(key){return document.cookie.split('; ').find(x=>x.startsWith(key+'='))?.slice(key.length+1)||'';}
@@ -111,11 +142,10 @@ function track(name,extra={}){
   // GA4には氏名・電話番号・回答内容を送らない。予約成功時のみgenerate_lead。
   const gaNames = {
     form_start:'form_start', question_answer:'form_step_complete',
-    contact_completed:'contact_step_complete', booking_complete:'generate_lead'
+    // contact_step_complete / generate_lead は保存・予約確定後にGASから送信
   };
   if(gaNames[name] && typeof window.gtag === 'function'){
-    const params = name === 'question_answer' ? {question_number: Number(extra.step) || 0} :
-      name === 'booking_complete' ? {lead_type:'booking',booking_type:extra.bookingType === 'flex' ? 'manual_request' : 'scheduled'} : {};
+    const params = name === 'question_answer' ? {question_number: Number(extra.step) || 0} : {};
     window.gtag('event',gaNames[name],params);
   }
   // Meta向けのリードイベントは送信しない。GA4イベントは上で送信済み。
@@ -218,15 +248,17 @@ async function next(){
   if(step===5&&!applicationReceived){
     if(!BOOKING_API_URL){error='受付システムに接続できません。';view();return;}
     submitting=true;view();requestId=requestId||(crypto.randomUUID?.()||('req-'+Date.now()+'-'+Math.random().toString(36).slice(2)));
-    const data={kind:'booking',requestId,service:'CareerPort',answers:qs.map((q,i)=>({question:q.title,answer:Array.isArray(values[i])?values[i].join('、'):(values[i]||'')})),name,phone,bookingType:'application',bookingDate:'',bookingTime:'',consent:true,submittedAt:new Date().toISOString(),source:sourceData()};
-    try{const result=await submitBooking(data);if(result.ok!==true)throw new Error(result.message||'申込失敗');applicationReceived=true;track('contact_completed');if(typeof window.gtag==='function')window.gtag('event','generate_lead',{lead_type:'application'});}
+    const ga4Identity=await getGa4Identity();
+    const data={kind:'booking',requestId,service:'CareerPort',answers:qs.map((q,i)=>({question:q.title,answer:Array.isArray(values[i])?values[i].join('、'):(values[i]||'')})),name,phone,bookingType:'application',bookingDate:'',bookingTime:'',consent:true,submittedAt:new Date().toISOString(),source:{...sourceData(),...ga4Identity}};
+    try{const result=await submitBooking(data);if(result.ok!==true)throw new Error(result.message||'申込失敗');applicationReceived=true;track('contact_completed');}
     catch(err){error='申し込みを確認できませんでした。通信状況を確認して、もう一度お試しください。';console.error('CareerPort application error',err);}
     submitting=false;view();return;
   }
   if(step===6){step=7;view();return;}
   if(step!==7||!BOOKING_API_URL)return;
   submitting=true;view();
-  const data={kind:'booking_update',requestId,service:'CareerPort',bookingDate:date,bookingTime:time};
+  const ga4Identity=await getGa4Identity();
+  const data={kind:'booking_update',requestId,service:'CareerPort',bookingDate:date,bookingTime:time,ga4:ga4Identity};
   try{const result=await submitBooking(data);if(result.ok!==true)throw new Error(result.message||'予約失敗');finished=true;track('booking_complete',{bookingType:'weekday'});}
   catch(err){const msg=String(err.message||'');if(msg.includes('SLOT_TAKEN')){error='選択した日時は埋まりました。別の日時を選んでください。';availabilityLoaded=false;fetchAvailability();step=6;}else if(msg.includes('INVALID_SLOT')){error='予約可能時間が変わりました。空き枠を再取得してください。';availabilityLoaded=false;fetchAvailability();step=6;}else{error='予約の確定を確認できませんでした。申し込みは受け付け済みです。通信状況を確認して再度お試しください。';step=6;}console.error('CareerPort booking update error',err);}
   submitting=false;view();
