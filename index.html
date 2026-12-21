@@ -44,19 +44,19 @@ const qs=[
 {title:'どんな仕事に興味がありますか？（複数選択可）',options:['人と関わりながら働く仕事','技術を身につけたり、ものを作る仕事','体を動かして取り組む仕事','その他の仕事','まだ決まっていない'],multiple:true},
 {title:'年齢を教えてください',options:Array.from({length:43},(_,i)=>`${i+18}歳`)}
 ];
-let step=0,values={},name='',phone='',mode='weekday',date='',time='',band='',error='',finished=false,applicationReceived=false,submitting=false,consented=false;
+let step=0,values={},name='',phone='',mode='weekday',dayType='weekday',date='',time='',band='',error='',finished=false,applicationReceived=false,submitting=false,consented=false;
 let takenSlots=new Set(),availabilityLoading=false,availabilityLoaded=false,requestId='', formStarted=false, eventStepSet=new Set();
 // Metaカスタムイベントは画面の再描画・再読み込みで重複送信しない。
 let metaFormStartSent=false,metaQuestionsCompleteSent=false;
 let cpFormStartAt='',cpQuestionsCompleteAt='';
 const STORAGE_KEY='careerport_entry_draft_v2';
-function remember(){try{sessionStorage.setItem(STORAGE_KEY,JSON.stringify({step,values,name,phone,mode,date,time,band,consented,requestId,finished,applicationReceived,formStarted,metaFormStartSent,metaQuestionsCompleteSent,cpFormStartAt,cpQuestionsCompleteAt,at:Date.now()}));}catch(e){}}
-function recover(){try{const d=JSON.parse(sessionStorage.getItem(STORAGE_KEY)||'null');if(!d||Date.now()-d.at>2*60*60*1000)return;step=Math.max(0,Math.min(7,d.step||0));values=d.values||{};name=d.name||'';phone=d.phone||'';mode=d.mode||'weekday';date=d.date||'';time=d.time||'';band=d.band||'';consented=!!d.consented;requestId=d.requestId||'';finished=!!d.finished;applicationReceived=!!d.applicationReceived;formStarted=!!d.formStarted||step>0;metaFormStartSent=!!d.metaFormStartSent;metaQuestionsCompleteSent=!!d.metaQuestionsCompleteSent;cpFormStartAt=d.cpFormStartAt||'';cpQuestionsCompleteAt=d.cpQuestionsCompleteAt||'';}catch(e){}}
+function remember(){try{sessionStorage.setItem(STORAGE_KEY,JSON.stringify({step,values,name,phone,mode,dayType,date,time,band,consented,requestId,finished,applicationReceived,formStarted,metaFormStartSent,metaQuestionsCompleteSent,cpFormStartAt,cpQuestionsCompleteAt,at:Date.now()}));}catch(e){}}
+function recover(){try{const d=JSON.parse(sessionStorage.getItem(STORAGE_KEY)||'null');if(!d||Date.now()-d.at>2*60*60*1000)return;step=Math.max(0,Math.min(7,d.step||0));values=d.values||{};name=d.name||'';phone=d.phone||'';mode=d.mode||'weekday';dayType=d.dayType==='weekend'?'weekend':'weekday';date=d.date||'';time=d.time||'';band=d.band||'';consented=!!d.consented;requestId=d.requestId||'';finished=!!d.finished;applicationReceived=!!d.applicationReceived;formStarted=!!d.formStarted||step>0;metaFormStartSent=!!d.metaFormStartSent;metaQuestionsCompleteSent=!!d.metaQuestionsCompleteSent;cpFormStartAt=d.cpFormStartAt||'';cpQuestionsCompleteAt=d.cpQuestionsCompleteAt||'';}catch(e){}}
 recover();
 function resetToTop(){
   if(submitting)return;
   if(step>0&&!finished&&!window.confirm('入力内容を破棄して最初の質問に戻りますか？'))return;
-  step=0;values={};name='';phone='';mode='weekday';date='';time='';band='';
+  step=0;values={};name='';phone='';mode='weekday';dayType='weekday';date='';time='';band='';
   error='';finished=false;applicationReceived=false;submitting=false;consented=false;requestId='';
   formStarted=false;metaFormStartSent=false;metaQuestionsCompleteSent=false;cpFormStartAt='';cpQuestionsCompleteAt='';eventStepSet.clear();
   try{sessionStorage.removeItem(STORAGE_KEY)}catch(e){}
@@ -120,21 +120,36 @@ function sourceData(){
     navigation_type:navigation?.type||'',referrer_origin:referrerOrigin
   };
 }
-const allowedSlots=Array.from({length:18},(_,i)=>`${String(10+Math.floor(i/2)).padStart(2,'0')}:${i%2?'30':'00'}`).filter(t=>t<'19:00');
-const bands=[{label:'10:00〜12:00',start:'10:00',end:'12:00'},{label:'12:00〜14:00',start:'12:00',end:'14:00'},{label:'14:00〜16:00',start:'14:00',end:'16:00'},{label:'16:00〜19:00',start:'16:00',end:'19:00'}];const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const allowedSlots=Array.from({length:16},(_,i)=>`${String(10+Math.floor(i/2)).padStart(2,'0')}:${i%2?'30':'00'}`);
+const bands=[{label:'10:00〜12:00',start:'10:00',end:'12:00'},{label:'12:00〜14:00',start:'12:00',end:'14:00'},{label:'14:00〜16:00',start:'14:00',end:'16:00'},{label:'16:00〜18:00',start:'16:00',end:'18:00'}];const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dateObj=(n)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
 const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-function weekdays(){const arr=[];for(let i=0;i<=7;i++){const d=dateObj(i);if(d.getDay()>0&&d.getDay()<6)arr.push(d)}return arr}
+function bookableDays(){
+  const arr=[];
+  for(let i=0;i<14;i++){
+    const d=dateObj(i), dow=d.getDay(), weekend=(dow===0||dow===6);
+    if(weekend !== (dayType==='weekend'))continue;
+    if(weekend && !weekendBeforeFridayCutoff(d))continue;
+    arr.push(d);
+  }
+  return arr;
+}
+function weekendBeforeFridayCutoff(day){
+  const friday = new Date(day.getTime());
+  friday.setDate(friday.getDate()-(day.getDay()===6?1:2));
+  friday.setHours(18,0,0,0);
+  return Date.now()<=friday.getTime();
+}
 function calendar(){
   if(!availabilityLoaded)return '<div class="muted">空き枠を確認しています…</div>';
-  const selectBand=`<div class="choice-mode"><p class="hint" style="margin:0">まず希望する時間帯を選択してください</p>${bands.map(b=>`<button type="button" class="choice ${band===b.label?'selected':''}" data-band="${b.label}"><strong>${b.label}</strong></button>`).join('')}</div>`;
+  const selectBand=`<div class="choice-mode"><p class="hint" style="margin:0">ご希望の曜日を選択してください</p><div class="choice-mode"><button type="button" class="choice ${dayType==='weekday'?'selected':''}" data-daytype="weekday"><strong>平日の日中</strong></button><button type="button" class="choice ${dayType==='weekend'?'selected':''}" data-daytype="weekend"><strong>土日</strong></button></div><p class="hint" style="margin:4px 0 0">${dayType==='weekend'?'土日の予約受付は直前の金曜日18:00までです。':'平日の予約は3時間前まで受付します。'}<br>続けて希望する時間帯を選択してください。</p>${bands.map(b=>`<button type="button" class="choice ${band===b.label?'selected':''}" data-band="${b.label}"><strong>${b.label}</strong></button>`).join('')}</div>`;
   if(!band)return selectBand;
   const range=bands.find(b=>b.label===band);
   const valid=allowedSlots.filter(t=>t>=range.start&&t<range.end);
-  const days=weekdays().filter(d=>valid.some(t=>!takenSlots.has(fmt(d)+' '+t)));
+  const days=bookableDays().filter(d=>valid.some(t=>!takenSlots.has(fmt(d)+' '+t)));
   if(!days.length)return selectBand+'<div class="muted">この時間帯は現在空きがありません。別の時間帯をお選びください。</div>';
   if(!days.some(d=>fmt(d)===date)){date='';time='';}
-  const dates=`<div class="schedule"><div class="weekhead"><strong>空きがある日程（本日から7日先まで）</strong></div><div class="days">${days.map(d=>`<button type="button" class="day ${fmt(d)===date?'active':''}" data-date="${fmt(d)}"><b>${d.getMonth()+1}/${d.getDate()}</b>${'日月火水木金土'[d.getDay()]}</button>`).join('')}</div></div>`;
+  const dates=`<div class="schedule"><div class="weekhead"><strong>空きがある日程（本日から14日間）</strong></div><div class="days">${days.map(d=>`<button type="button" class="day ${fmt(d)===date?'active':''}" data-date="${fmt(d)}"><b>${d.getMonth()+1}/${d.getDate()}</b>${'日月火水木金土'[d.getDay()]}</button>`).join('')}</div></div>`;
   const times=date?`<div class="slots">${valid.filter(t=>!takenSlots.has(date+' '+t)).map(t=>`<button type="button" class="slot ${time===t?'active':''}" data-time="${t}">${t}</button>`).join('')}</div>`:'';
   return selectBand+dates+times;
 }
@@ -269,10 +284,11 @@ function bind(){
   app.querySelectorAll('[data-multi]').forEach(el=>el.addEventListener('click',()=>{const option=qs[step].options[Number(el.dataset.multi)],unknown='まだ決まっていない';let selected=Array.isArray(values[step])?[...values[step]]:[];if(option===unknown){selected=selected.includes(unknown)?[]:[unknown]}else{selected=selected.filter(x=>x!==unknown);selected=selected.includes(option)?selected.filter(x=>x!==option):[...selected,option]}values[step]=selected;if(!formStarted){formStarted=true;track('form_start');trackMetaFormStartOnce();}error='';view()}));
   app.querySelector('#consent')?.addEventListener('change',e=>{consented=e.target.checked});
   app.querySelector('#age')?.addEventListener('change',e=>{values[4]=e.target.value;if(e.target.value){if(!eventStepSet.has(4)){track('question_answer',{step:5});eventStepSet.add(4)}error='';trackMetaQuestionsCompleteOnce();step=5;view()}});
+  app.querySelectorAll('[data-daytype]').forEach(el=>el.addEventListener('click',()=>{dayType=el.dataset.daytype;band='';date='';time='';error='';view()}));
   app.querySelectorAll('[data-band]').forEach(el=>el.addEventListener('click',()=>{band=el.dataset.band;date='';time='';error='';view()}));
   app.querySelectorAll('[data-date]').forEach(el=>el.addEventListener('click',()=>{date=el.dataset.date;time='';view()}));
   app.querySelectorAll('[data-time]').forEach(el=>el.addEventListener('click',()=>{time=el.dataset.time;view()}));
-  app.querySelectorAll('[data-act]').forEach(el=>el.addEventListener('click',()=>{const a=el.dataset.act;if(a==='next')next();if(a==='top')resetToTop();if(a==='chooseSlot'){step=6;mode='weekday';band='';date='';time='';error='';if(!availabilityLoaded&&!availabilityLoading)fetchAvailability();view();}if(a==='back'){if(step===6&&applicationReceived){step=5;error='';view();return;}if(step===5){name=document.querySelector('#person')?.value||name;phone=document.querySelector('#phone')?.value||phone;}step=Math.max(0,step-1);error='';view();}if(a==='retrySlots'){error='';availabilityLoaded=false;fetchAvailability();view();}}));
+  app.querySelectorAll('[data-act]').forEach(el=>el.addEventListener('click',()=>{const a=el.dataset.act;if(a==='next')next();if(a==='top')resetToTop();if(a==='chooseSlot'){step=6;mode='weekday';dayType='weekday';band='';date='';time='';error='';if(!availabilityLoaded&&!availabilityLoading)fetchAvailability();view();}if(a==='back'){if(step===6&&applicationReceived){step=5;error='';view();return;}if(step===5){name=document.querySelector('#person')?.value||name;phone=document.querySelector('#phone')?.value||phone;}step=Math.max(0,step-1);error='';view();}if(a==='retrySlots'){error='';availabilityLoaded=false;fetchAvailability();view();}}));
 }
 
 // delegate week navigation separately to avoid primary "next" button collision
