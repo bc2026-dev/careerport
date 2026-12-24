@@ -29,14 +29,21 @@
 <style>
 :root{font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;color:#14273b;background:#f2f6fa;--primary:#215c83;--deep:#143a58;--border:#dbe5ee}*{box-sizing:border-box}body{margin:0}.shell{max-width:520px;margin:0 auto;min-height:100vh;background:white;box-shadow:0 4px 35px #23415a12}.hero-image{display:block;width:100%;height:auto;object-fit:contain}.top{padding:23px 25px 18px;background:linear-gradient(125deg,#143a58,#286a86);color:white}.logo{font-size:13px;font-weight:750;letter-spacing:.11em}.top h1{font-size:21px;line-height:1.45;margin:15px 0 6px}.top p{font-size:12px;opacity:.88;line-height:1.6;margin:0}.main{padding:25px 22px 38px}.progressLine{height:6px;background:#e7eef4;border-radius:9px;overflow:hidden;margin:10px 0 25px}.progressLine span{display:block;height:100%;background:#2c82ab;transition:width .2s}.meta{display:flex;justify-content:space-between;color:#6c7b8b;font-size:12px}.question{font-size:19px;line-height:1.55;letter-spacing:.01em;margin:0 0 9px}.hint{font-size:12px;color:#738294;margin-bottom:19px;line-height:1.7}.options{display:grid;gap:10px}.option{border:1.5px solid var(--border);background:#fff;border-radius:12px;padding:15px 16px;min-height:54px;text-align:left;color:#263b50;font-size:15px;font-weight:650;cursor:pointer;display:flex;justify-content:space-between;align-items:center}.option.selected{background:#edf7fb;border-color:#367ca4}.check{color:#2a759d}.actions{display:flex;gap:10px;margin-top:26px}.btn{border:0;background:var(--primary);color:#fff;border-radius:11px;padding:15px;font-size:15px;font-weight:700;cursor:pointer;flex:1}.btn:disabled{background:#b7c9d4;cursor:not-allowed}.back{border:1px solid var(--border);border-radius:11px;background:white;padding:15px 20px;color:#52667b;font-weight:650;cursor:pointer}.field{display:block;margin-top:15px}.field label{font-weight:700;font-size:13px;display:block;margin-bottom:8px}.field input,.field select{width:100%;border:1.5px solid var(--border);border-radius:11px;padding:15px;font-size:16px;background:white;color:#14273b;outline-color:#518cac}.field small{color:#64768a;display:block;margin-top:6px}.choice-mode{display:grid;gap:10px}.choice{border:1.5px solid var(--border);border-radius:13px;padding:16px;cursor:pointer;background:white}.choice.selected{border-color:#26739b;background:#f0f8fb}.choice strong{display:block;font-size:15px}.choice small{display:block;color:#677b8c;line-height:1.5;margin-top:4px}.schedule{margin-top:16px}.weekhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}.weekhead strong{font-size:14px}.tiny{padding:7px 11px;background:#eef3f7;border:0;border-radius:8px;cursor:pointer}.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}.day{border:1px solid var(--border);background:#fff;border-radius:9px;padding:10px 3px;text-align:center;cursor:pointer;font-size:12px}.day.active{border-color:#26739b;background:#e9f5fa;font-weight:750}.day b{display:block;margin-bottom:3px}.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}.slot{padding:11px 5px;background:#fff;border:1px solid var(--border);border-radius:9px;cursor:pointer}.slot.active{background:#e8f5fa;border-color:#26739b;font-weight:750}.muted{background:#f2f6f8;border-radius:10px;padding:12px;color:#647789;font-size:12px;line-height:1.65;margin-top:18px}.end{padding:12px 0;text-align:center}.end .circle{width:72px;height:72px;background:#e5f7ed;border-radius:50%;display:grid;place-items:center;color:#198251;font-size:35px;margin:12px auto 20px}.end h2{font-size:21px}.summary{background:#f3f7fa;border-radius:12px;text-align:left;padding:17px;line-height:1.9;font-size:14px;margin-top:19px}.disclaimer{font-size:11px;color:#8090a0;line-height:1.7;margin-top:20px}.error{color:#c03b35;font-size:12px;margin-top:9px}.foot{text-align:center;padding:18px;font-size:11px;color:#8493a1;border-top:1px solid #edf1f5}.foot a{color:#527491;text-decoration:underline}.consent{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.7;margin-top:17px;color:#43586b}.consent input{margin-top:4px;accent-color:var(--primary)}.consent a{color:#1769e0}.btn:disabled{opacity:.6}
 .slot:disabled{opacity:.35;cursor:not-allowed;background:#f0f2f4}.field a{color:var(--primary)}
-.meta-right{display:flex;align-items:center;gap:12px}.top-return{border:0;padding:2px 0;background:transparent;color:#215c83;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.top-return:hover{color:#143a58}@media(max-width:350px){.meta-right{gap:7px}.top-return{font-size:11px}}
+.contact-intro{font-size:19px;color:#14273b;line-height:1.55;margin-bottom:22px}.meta-right{display:flex;align-items:center;gap:12px}.top-return{border:0;padding:2px 0;background:transparent;color:#215c83;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.top-return:hover{color:#143a58}@media(max-width:350px){.meta-right{gap:7px}.top-return{font-size:11px}}
+
+/* 新導線の追加部分のみ */
+.contact-intro{font-size:19px;color:#14273b;line-height:1.65;margin-bottom:22px}
+.contact-intro p{margin:0 0 14px}
+.selection-summary{background:#f1f7fa;border:1px solid #dbe5ee;border-radius:11px;padding:13px 15px;line-height:1.7;font-size:14px;margin:12px 0 18px}
+.preview-note{color:#7b5c16;background:#fff7e5;padding:10px 13px;border-radius:9px;font-size:12px;line-height:1.6}
 </style>
 </head>
 <body><div class="shell"><img class="hero-image" src="careerport-fv.png" alt="CareerPort｜20代のキャリアへ、新しい行き先を。" onerror="this.style.display='none'" /><main class="main"><div id="app"></div></main><footer class="foot"><a href="privacy.html" target="_blank" rel="noopener">個人情報等の取扱い</a><br>© Bitters Club株式会社</footer></div>
 <script>
 (()=>{
-// GAS予約APIの公開URLを設定してから受付を開始してください。
+'use strict';
 const BOOKING_API_URL = 'https://script.google.com/macros/s/AKfycbwAF5hZ4lt2aF6ce9cIkZWqqWVsWlWRdC2CU2HbSBq2UPMs5H9UZFCgbxhpFj5vqVEgww/exec';
+// Production LP: selected date/time and contact information are submitted together once.
 const qs=[
 {title:'今の仕事で「このままでいいのかな」と感じるのは、どんな点ですか？',options:['仕事内容や自分との相性','成長や今後のキャリア','収入・待遇・働き方','人間関係・職場環境','まだはっきりしない／上記以外']},
 {title:'転職・就職の希望時期はいつ頃ですか？',options:['1か月以内','1か月から3か月程度','3か月より先','まだ決めていない']},
@@ -44,24 +51,6 @@ const qs=[
 {title:'どんな仕事に興味がありますか？（複数選択可）',options:['人と関わりながら働く仕事','技術を身につけたり、ものを作る仕事','体を動かして取り組む仕事','その他の仕事','まだ決まっていない'],multiple:true},
 {title:'年齢を教えてください',options:Array.from({length:43},(_,i)=>`${i+18}歳`)}
 ];
-let step=0,values={},name='',phone='',mode='weekday',dayType='weekday',date='',time='',band='',error='',finished=false,applicationReceived=false,submitting=false,consented=false;
-let takenSlots=new Set(),availabilityLoading=false,availabilityLoaded=false,requestId='', formStarted=false, eventStepSet=new Set();
-// Metaカスタムイベントは画面の再描画・再読み込みで重複送信しない。
-let metaFormStartSent=false,metaQuestionsCompleteSent=false;
-let cpFormStartAt='',cpQuestionsCompleteAt='';
-const STORAGE_KEY='careerport_entry_draft_v2';
-function remember(){try{sessionStorage.setItem(STORAGE_KEY,JSON.stringify({step,values,name,phone,mode,dayType,date,time,band,consented,requestId,finished,applicationReceived,formStarted,metaFormStartSent,metaQuestionsCompleteSent,cpFormStartAt,cpQuestionsCompleteAt,at:Date.now()}));}catch(e){}}
-function recover(){try{const d=JSON.parse(sessionStorage.getItem(STORAGE_KEY)||'null');if(!d||Date.now()-d.at>2*60*60*1000)return;step=Math.max(0,Math.min(7,d.step||0));values=d.values||{};name=d.name||'';phone=d.phone||'';mode=d.mode||'weekday';dayType=d.dayType==='weekend'?'weekend':'weekday';date=d.date||'';time=d.time||'';band=d.band||'';consented=!!d.consented;requestId=d.requestId||'';finished=!!d.finished;applicationReceived=!!d.applicationReceived;formStarted=!!d.formStarted||step>0;metaFormStartSent=!!d.metaFormStartSent;metaQuestionsCompleteSent=!!d.metaQuestionsCompleteSent;cpFormStartAt=d.cpFormStartAt||'';cpQuestionsCompleteAt=d.cpQuestionsCompleteAt||'';}catch(e){}}
-recover();
-function resetToTop(){
-  if(submitting)return;
-  if(step>0&&!finished&&!window.confirm('入力内容を破棄して最初の質問に戻りますか？'))return;
-  step=0;values={};name='';phone='';mode='weekday';dayType='weekday';date='';time='';band='';
-  error='';finished=false;applicationReceived=false;submitting=false;consented=false;requestId='';
-  formStarted=false;metaFormStartSent=false;metaQuestionsCompleteSent=false;cpFormStartAt='';cpQuestionsCompleteAt='';eventStepSet.clear();
-  try{sessionStorage.removeItem(STORAGE_KEY)}catch(e){}
-  view();window.scrollTo({top:0,behavior:'smooth'});
-}
 const app=document.getElementById('app');
 const params = new URLSearchParams(location.search);
 const getParam=k=>params.get(k)||'';
@@ -120,39 +109,7 @@ function sourceData(){
     navigation_type:navigation?.type||'',referrer_origin:referrerOrigin
   };
 }
-const allowedSlots=Array.from({length:16},(_,i)=>`${String(10+Math.floor(i/2)).padStart(2,'0')}:${i%2?'30':'00'}`);
-const bands=[{label:'10:00〜12:00',start:'10:00',end:'12:00'},{label:'12:00〜14:00',start:'12:00',end:'14:00'},{label:'14:00〜16:00',start:'14:00',end:'16:00'},{label:'16:00〜18:00',start:'16:00',end:'18:00'}];const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const dateObj=(n)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
-const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-function bookableDays(){
-  const arr=[];
-  for(let i=0;i<14;i++){
-    const d=dateObj(i), dow=d.getDay(), weekend=(dow===0||dow===6);
-    if(weekend !== (dayType==='weekend'))continue;
-    if(weekend && !weekendBeforeFridayCutoff(d))continue;
-    arr.push(d);
-  }
-  return arr;
-}
-function weekendBeforeFridayCutoff(day){
-  const friday = new Date(day.getTime());
-  friday.setDate(friday.getDate()-(day.getDay()===6?1:2));
-  friday.setHours(18,0,0,0);
-  return Date.now()<=friday.getTime();
-}
-function calendar(){
-  if(!availabilityLoaded)return '<div class="muted">空き枠を確認しています…</div>';
-  const selectBand=`<div class="choice-mode"><p class="hint" style="margin:0">ご希望の曜日を選択してください</p><div class="choice-mode"><button type="button" class="choice ${dayType==='weekday'?'selected':''}" data-daytype="weekday"><strong>平日の日中</strong></button><button type="button" class="choice ${dayType==='weekend'?'selected':''}" data-daytype="weekend"><strong>土日</strong></button></div><p class="hint" style="margin:4px 0 0">${dayType==='weekend'?'土日の予約受付は直前の金曜日18:00までです。':'平日の予約は3時間前まで受付します。'}<br>続けて希望する時間帯を選択してください。</p>${bands.map(b=>`<button type="button" class="choice ${band===b.label?'selected':''}" data-band="${b.label}"><strong>${b.label}</strong></button>`).join('')}</div>`;
-  if(!band)return selectBand;
-  const range=bands.find(b=>b.label===band);
-  const valid=allowedSlots.filter(t=>t>=range.start&&t<range.end);
-  const days=bookableDays().filter(d=>valid.some(t=>!takenSlots.has(fmt(d)+' '+t)));
-  if(!days.length)return selectBand+'<div class="muted">この時間帯は現在空きがありません。別の時間帯をお選びください。</div>';
-  if(!days.some(d=>fmt(d)===date)){date='';time='';}
-  const dates=`<div class="schedule"><div class="weekhead"><strong>空きがある日程（本日から14日間）</strong></div><div class="days">${days.map(d=>`<button type="button" class="day ${fmt(d)===date?'active':''}" data-date="${fmt(d)}"><b>${d.getMonth()+1}/${d.getDate()}</b>${'日月火水木金土'[d.getDay()]}</button>`).join('')}</div></div>`;
-  const times=date?`<div class="slots">${valid.filter(t=>!takenSlots.has(date+' '+t)).map(t=>`<button type="button" class="slot ${time===t?'active':''}" data-time="${t}">${t}</button>`).join('')}</div>`:'';
-  return selectBand+dates+times;
-}
+
 function track(name,extra={}){
   // GA4には氏名・電話番号・回答内容を送らない。予約成功時のみgenerate_lead。
   const gaNames = {
@@ -187,15 +144,18 @@ function getSessionId(){
   try{let k='careerport_entry_session',s=sessionStorage.getItem(k);if(!s){s=crypto.randomUUID?.()||'ss-'+Date.now()+'-'+Math.random();sessionStorage.setItem(k,s)}return s}catch(e){return 'ss-'+Date.now()}
 }
 function fetchAvailability(){
-  if(!BOOKING_API_URL||availabilityLoading)return;
-  const startedAt=performance.now();
+  if(!BOOKING_API_URL||availabilityLoading||availabilityLoaded)return;
   availabilityLoading=true;
-  const key='__spSlots'+Date.now()+Math.floor(Math.random()*1e5);
+  const key='__cpSlots'+Date.now()+Math.floor(Math.random()*1e5);
   const script=document.createElement('script');
-  const clean=()=>{clearTimeout(timer);delete window[key];script.remove();availabilityLoading=false;};
-  window[key]=response=>{if(response?.ok){console.info('[CareerPort] 空き枠取得:',Math.round(performance.now()-startedAt)+'ms','GAS処理:',response.serverMs+'ms','キャッシュ:',!!response.cached);takenSlots=new Set(response.taken||[]);availabilityLoaded=true;error='';}else{error='空き枠の取得に失敗しました（'+String(response?.reason||'サーバー応答エラー')+'）。';}clean();if(step===6&&mode==='weekday')view();};
-  const timer=setTimeout(()=>{clean();if(step===6){error='空き枠の取得に失敗しました（応答なし）。';view();}},12000);
-  script.onerror=()=>{clean();if(step===6){error='空き枠の取得に失敗しました（応答なし）。';view();}};
+  const finish=()=>{clearTimeout(timer);delete window[key];script.remove();availabilityLoading=false;};
+  window[key]=response=>{
+    if(response?.ok){takenSlots=new Set(response.taken||[]);availabilityLoaded=true;error='';}
+    else{error='空き枠の取得に失敗しました。再度お試しください。';}
+    finish();if(step===5&&!finished)render();
+  };
+  const timer=setTimeout(()=>{finish();if(step===5&&!finished){error='空き枠の取得に失敗しました。再度お試しください。';render();}},12000);
+  script.onerror=()=>{finish();if(step===5&&!finished){error='空き枠の取得に失敗しました。再度お試しください。';render();}};
   script.src=BOOKING_API_URL+'?action=slots&callback='+encodeURIComponent(key)+'&t='+Date.now();
   document.head.appendChild(script);
 }
@@ -226,72 +186,136 @@ function submitBooking(payload){
     form.submit();
   });
 }
-window.addEventListener('pagehide',()=>{if(step===5){name=document.querySelector('#person')?.value||name;phone=document.querySelector('#phone')?.value||phone;}remember();});
-track('lp_view');
-let lastTrackedScreen = -1;
-function trackScreenOnce(){
-  if(step === lastTrackedScreen || finished)return;
-  lastTrackedScreen = step;
-  const event = step === 5 ? (applicationReceived?'application_thanks_view':'application_step_view') : step === 6 ? 'booking_step_view' : step === 7 ? 'booking_confirmation_view' : '';
-  if(event && typeof window.gtag === 'function')window.gtag('event',event);
-}
-function view(){
-  remember();trackScreenOnce();
-  if(finished){app.innerHTML=`<div class="end"><div class="circle">✓</div><h2>面談日時の予約が完了しました</h2><p>ご予約の日時に担当者からお電話いたします。所要時間は10分程度です。</p><div class="summary"><b>お名前：</b>${esc(name)}<br><b>電話番号：</b>${esc(phone)}<br><b>予約日時：</b>${esc(date)} ${esc(time)}</div></div>`;return;}
-  if(applicationReceived&&step===5){app.innerHTML=`<div class="end"><div class="circle">✓</div><h2>予約申し込みありがとうございます</h2><p>お申し込みを受け付けました。<br>面談前に、担当CAより確認のSMSをお送りします。<br>具体的な面談日時は、下のボタンから選択できます。日時を今決められない場合も、お申し込みは受け付け済みです。</p><button class="btn" type="button" data-act="chooseSlot">具体的な日程を選択する</button></div>`;bind();return;}
-  const titles=[...qs.map(q=>q.title),'ご回答ありがとうございます！','具体的な面談日時を選ぶ','予約内容をご確認ください'];let body='';
-  if(step<5){let q=qs[step];body=step===4?`<div class="field"><label for="age">年齢</label><select id="age"><option value="">選択してください</option>${q.options.map(x=>`<option value="${x}" ${values[step]===x?'selected':''}>${x}</option>`).join('')}</select></div>`:q.multiple?`<div class="options">${q.options.map((x,i)=>{const selected=Array.isArray(values[step])&&values[step].includes(x);return `<button type="button" class="option ${selected?'selected':''}" data-multi="${i}">${esc(x)}<span class="check">${selected?'✓':'+'}</span></button>`}).join('')}</div>`:`<div class="options">${q.options.map((x,i)=>`<button class="option ${values[step]===x?'selected':''}" data-option="${i}">${esc(x)}<span class="check">${values[step]===x?'✓':'›'}</span></button>`).join('')}</div>`;}
-  else if(step===5){body=`<div class="field"><label for="person">お名前</label><input id="person" autocomplete="name" placeholder="例：山田 太郎" value="${esc(name)}" /></div><div class="field"><label for="phone">電話番号</label><input id="phone" inputmode="tel" type="tel" autocomplete="tel" placeholder="例：09012345678" value="${esc(phone)}"/><small>お申し込み後、担当者からご連絡します。申し込み完了後に具体的な面談日時を選べます。</small></div>`;}
-  else if(step===6){body=`${availabilityLoaded?calendar():'<div class="muted">空き枠を確認しています…</div>'}<div class="muted">面談の申し込みは受け付け済みです。日時を選ばずに戻っても、申し込みは取り消されません。</div>`;}
-  else {body=`<div class="summary"><b>電話相談</b><br>${esc(date)} ${esc(time)}<br><small>所要時間：約10分</small><hr><b>お名前：</b>${esc(name)}<br><b>電話番号：</b>${esc(phone)}</div>`;}
-  app.innerHTML=`<div class="meta"><span>あなたに合う仕事の選択肢を、一緒に考えます。</span><span class="meta-right"><button type="button" class="top-return" data-act="top">↩ TOPに戻る</button><span>STEP ${step+1} / 8</span></span></div><div class="progressLine"><span style="width:${(step+1)/8*100}%"></span></div><h2 class="question">${titles[step]}</h2><div class="hint">${step<5?'選択するだけで回答できます。':step===5?'もう少しだけ、あなたらしさを聞かせてください。<br><br>難しいことを考えたり、準備をしたりする必要はありません。<br><br>まずは5〜10分、気軽にお話しするところから。':step===6?'空いている日時を選択してください。':'日時と連絡先をご確認ください。'}</div>${body}${step===5?`<label class="consent"><input type="checkbox" id="consent" ${consented?'checked':''}><span><a href="privacy.html" target="_blank" rel="noopener">個人情報等の取扱い</a>を確認し、電話相談の申し込みに同意します。</span></label>`:''}${error?`<p class="error">${esc(error)}</p>${step===6?'<button class="back" type="button" data-act="retrySlots">空き枠を再取得</button>':''}`:''}<div class="actions">${step>0?'<button class="back" data-act="back">戻る</button>':''}${step===4?'':`<button class="btn" data-act="next">${step===5?(submitting?'送信中…':'予約を申し込む'):step===6?'この日時を確認する':step===7?(submitting?'送信中…':'この日時で予約を確定する'):'次へ'}</button>`}</div>`;bind();}
 
-async function next(){
-  if(submitting)return;
-  error='';
-  if(step<5){const answer=values[step];if(qs[step].multiple?(!Array.isArray(answer)||answer.length===0):!answer)error='回答を選択してください。';else if(!eventStepSet.has(step)){track('question_answer',{step:step+1});eventStepSet.add(step)}}
-  else if(step===5&&!applicationReceived){
-    name=document.querySelector('#person')?.value.trim()||'';phone=document.querySelector('#phone')?.value.replace(/[^0-9]/g,'')||'';
-    if(!/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}A-Za-z\s\u3000\u30fc\u3005\u3006\u3007]+$/u.test(name))error='お名前は漢字・ひらがな・カタカナ・ローマ字で入力してください（記号・数字不可）。';
-    else if(!/^0\d{9,10}$/.test(phone))error='正しい電話番号を入力してください。';
-    else if(!document.querySelector('#consent')?.checked)error='個人情報等の取扱いへの同意が必要です。';
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slotTimes=Array.from({length:16},(_,i)=>`${String(10+Math.floor(i/2)).padStart(2,'0')}:${i%2?'30':'00'}`);
+const bands=[{label:'10:00〜12:00',start:'10:00',end:'12:00'},{label:'12:00〜14:00',start:'12:00',end:'14:00'},{label:'14:00〜16:00',start:'14:00',end:'16:00'},{label:'16:00〜18:00',start:'16:00',end:'18:00'}];
+let step=0,answers={},name='',phone='',dayType='weekday',band='',date='',time='',selection='pending',consented=false,error='',finished=false;
+let requestId='',submitting=false,availabilityLoading=false,availabilityLoaded=false,takenSlots=new Set();
+let formStarted=false,metaFormStartSent=false,metaQuestionsCompleteSent=false,cpFormStartAt='',cpQuestionsCompleteAt='';
+const eventStepSet=new Set();
+const STORAGE_KEY='careerport_entry_draft_v3';
+function remember(){try{sessionStorage.setItem(STORAGE_KEY,JSON.stringify({step,answers,name,phone,dayType,band,date,time,selection,consented,finished,requestId,formStarted,metaFormStartSent,metaQuestionsCompleteSent,cpFormStartAt,cpQuestionsCompleteAt,at:Date.now()}));}catch(e){}}
+function recover(){try{const s=JSON.parse(sessionStorage.getItem(STORAGE_KEY)||'null');if(!s||Date.now()-s.at>7200000)return;step=Math.max(0,Math.min(6,s.step||0));answers=s.answers||{};name=s.name||'';phone=s.phone||'';dayType=s.dayType==='weekend'?'weekend':'weekday';band=s.band||'';date=s.date||'';time=s.time||'';selection=s.selection||'pending';consented=!!s.consented;finished=!!s.finished;requestId=s.requestId||'';formStarted=!!s.formStarted;metaFormStartSent=!!s.metaFormStartSent;metaQuestionsCompleteSent=!!s.metaQuestionsCompleteSent;cpFormStartAt=s.cpFormStartAt||'';cpQuestionsCompleteAt=s.cpQuestionsCompleteAt||'';}catch(e){}}
+recover();
+function dateAt(offset){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+offset);return d;}
+function fmt(d){return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function cutoffAllows(d,t){
+  const start=new Date(d);const [h,m]=t.split(':').map(Number);start.setHours(h,m,0,0);
+  if(d.getDay()===0||d.getDay()===6){
+    const friday=new Date(d);friday.setDate(d.getDate()-(d.getDay()===6?1:2));friday.setHours(18,0,0,0);
+    return Date.now()<=friday.getTime();
   }
-  else if(step===6&&(!band||!date||!time))error='時間帯・日付・時刻を選択してください。';
-  else if(step===6&&(!availabilityLoaded||takenSlots.has(date+' '+time)))error='空き枠を再度確認してください。';
-  if(error){view();return;}
-  if(step<5){if(step===4)trackMetaQuestionsCompleteOnce();step++;view();return;}
-  if(step===5&&!applicationReceived){
-    if(!BOOKING_API_URL){error='受付システムに接続できません。';view();return;}
-    submitting=true;view();requestId=requestId||(crypto.randomUUID?.()||('req-'+Date.now()+'-'+Math.random().toString(36).slice(2)));
-    const ga4Identity=await getGa4Identity();
-    const data={kind:'booking',requestId,service:'CareerPort',answers:qs.map((q,i)=>({question:q.title,answer:Array.isArray(values[i])?values[i].join('、'):(values[i]||'')})),name,phone,bookingType:'application',bookingDate:'',bookingTime:'',consent:true,submittedAt:new Date().toISOString(),source:{...sourceData(),...ga4Identity}};
-    try{const result=await submitBooking(data);if(result.ok!==true)throw new Error(result.message||'申込失敗');applicationReceived=true;track('contact_completed');}
-    catch(err){error='申し込みを確認できませんでした。通信状況を確認して、もう一度お試しください。';console.error('CareerPort application error',err);}
-    submitting=false;view();return;
+  return start.getTime() >= Date.now()+3*3600000;
+}
+function availableDays(){
+  const out=[];
+  for(let n=0;n<14;n++){
+    const d=dateAt(n),weekend=d.getDay()===0||d.getDay()===6;
+    if(weekend!==(dayType==='weekend'))continue;
+    const range=bands.find(x=>x.label===band);
+    if(!range)continue;
+    const times=slotTimes.filter(t=>t>=range.start&&t<range.end&&cutoffAllows(d,t)&&!takenSlots.has(fmt(d)+' '+t));
+    if(times.length)out.push({d,times});
   }
-  if(step===6){step=7;view();return;}
-  if(step!==7||!BOOKING_API_URL)return;
-  submitting=true;view();
-  const ga4Identity=await getGa4Identity();
-  const data={kind:'booking_update',requestId,service:'CareerPort',bookingDate:date,bookingTime:time,ga4:ga4Identity};
-  try{const result=await submitBooking(data);if(result.ok!==true)throw new Error(result.message||'予約失敗');finished=true;track('booking_complete',{bookingType:'weekday'});}
-  catch(err){const msg=String(err.message||'');if(msg.includes('SLOT_TAKEN')){error='選択した日時は埋まりました。別の日時を選んでください。';availabilityLoaded=false;fetchAvailability();step=6;}else if(msg.includes('INVALID_SLOT')){error='予約可能時間が変わりました。空き枠を再取得してください。';availabilityLoaded=false;fetchAvailability();step=6;}else{error='予約の確定を確認できませんでした。申し込みは受け付け済みです。通信状況を確認して再度お試しください。';step=6;}console.error('CareerPort booking update error',err);}
-  submitting=false;view();
+  return out;
+}
+function clearDate(){date='';time='';selection='pending';}
+function bookingCalendar(){
+ const choice=`<div class="choice-mode"><button type="button" class="choice ${dayType==='weekday'?'selected':''}" data-daytype="weekday"><strong>平日</strong></button><button type="button" class="choice ${dayType==='weekend'?'selected':''}" data-daytype="weekend"><strong>土日</strong></button><p class="hint" style="margin:4px 0 0">${dayType==='weekend'?'土日の予約受付は直前の金曜日18:00までです。':'平日の予約は3時間前まで受付します。'}</p>${bands.map(b=>`<button type="button" class="choice ${band===b.label?'selected':''}" data-band="${b.label}"><strong>${b.label}</strong></button>`).join('')}</div>`;
+ let datesAndTimes='';
+ if(band&&!availabilityLoaded){return choice+'<div class="muted">空き枠を確認しています…</div>'; }
+ if(band){
+   const days=availableDays();
+   if(!days.length)datesAndTimes='<div class="muted">この時間帯は現在予約可能な候補がありません。別の時間帯をお選びください。</div>';
+   else{
+     const selected=days.find(x=>fmt(x.d)===date);
+     if(!selected&&date){clearDate();}
+     datesAndTimes=`<div class="schedule"><div class="weekhead"><strong>選べる日程（本日から14日間）</strong></div><div class="days">${days.map(x=>`<button type="button" class="day ${fmt(x.d)===date?'active':''}" data-date="${fmt(x.d)}"><b>${x.d.getMonth()+1}/${x.d.getDate()}</b>${'日月火水木金土'[x.d.getDay()]}</button>`).join('')}</div></div>`;
+     if(date){const a=days.find(x=>fmt(x.d)===date);if(a)datesAndTimes+=`<div class="slots">${a.times.map(t=>`<button type="button" class="slot ${time===t?'active':''}" data-time="${t}">${t}</button>`).join('')}</div>`;}
+   }
+ }
+ return choice+datesAndTimes;
+}
+function resetToTop(){if(step>0&&!finished&&!confirm('入力内容を破棄して最初の質問に戻りますか？'))return;
+ step=0;answers={};name='';phone='';dayType='weekday';band='';date='';time='';selection='pending';consented=false;error='';finished=false;requestId='';formStarted=false;metaFormStartSent=false;metaQuestionsCompleteSent=false;cpFormStartAt='';cpQuestionsCompleteAt='';eventStepSet.clear();sessionStorage.removeItem(STORAGE_KEY);render();window.scrollTo({top:0,behavior:'smooth'});}
+function intro(){
+ if(selection==='booked')return `<div class="contact-intro"><p>おつかれさまでした！ご回答ありがとうございます。</p><p>最後に、当日つながるお電話番号を教えてください。</p><p>当日は担当の杉山（090-4081-3314）からお電話いたします。</p></div><div class="selection-summary"><b>選択した日時</b><br>${esc(date)} ${esc(time)}</div>`;
+ return ``;
+}
+function render(){
+ remember();trackScreenOnce();
+ if(finished){app.innerHTML=`<div class="end"><div class="circle">✓</div><h2>お申し込みありがとうございます</h2><p>ご希望の日時での予約を受け付けました。</p><div class="summary"><b>お名前：</b>${esc(name)}<br><b>電話番号：</b>${esc(phone)}<br><b>日時：</b>${esc(date)} ${esc(time)}</div></div>`;bind();return;}
+ const titles=[...qs.map(q=>q.title),'ご回答ありがとうございました。','最後に、連絡先を教えてください'];
+ let body='';
+ if(step<5){const q=qs[step];body=step===4?`<div class="field"><label for="age">年齢</label><select id="age"><option value="">選択してください</option>${q.options.map(x=>`<option value="${x}" ${answers[4]===x?'selected':''}>${x}</option>`).join('')}</select></div>`:q.multiple?`<div class="options">${q.options.map((x,i)=>{const selected=Array.isArray(answers[step])&&answers[step].includes(x);return `<button type="button" class="option ${selected?'selected':''}" data-multi="${i}">${esc(x)}<span class="check">${selected?'✓':'+'}</span></button>`}).join('')}</div>`:`<div class="options">${q.options.map((x,i)=>`<button type="button" class="option ${answers[step]===x?'selected':''}" data-option="${i}">${esc(x)}<span class="check">${answers[step]===x?'✓':'›'}</span></button>`).join('')}</div>`;}
+ else if(step===5){body=`<div class="contact-intro"><p>もう少しだけ、<strong>あなたらしさ</strong>を聞かせてください。</p><p>特にご準備は不要ですので、まずは5～10分お話しましょう。</p></div>${bookingCalendar()}`;}
+ else if(step===6){body=`${intro()}<div class="field"><label for="person">お名前</label><input id="person" autocomplete="off" placeholder="例：山田" value="${esc(name)}" /></div><div class="field"><label for="phone">電話番号</label><input id="phone" type="tel" inputmode="tel" autocomplete="off" placeholder="例：09012345678" value="${esc(phone)}" /></div>`;}
+ const description=step<5?'選択するだけで回答できます。':step===5?'':'';
+ app.innerHTML=`<div class="meta"><span>あなたらしさ、を一緒に考えます。</span><span class="meta-right"><button type="button" class="top-return" data-act="top">↩ TOPに戻る</button><span>STEP ${step+1} / 7</span></span></div><div class="progressLine"><span style="width:${(step+1)/7*100}%"></span></div>${step!==6?`<h2 class="question">${titles[step]}</h2>`:''}${description?`<div class="hint">${description}</div>`:''}${body}${step===6?`<label class="consent"><input type="checkbox" id="consent" ${consented?'checked':''}><span><a href="privacy.html" target="_blank" rel="noopener">個人情報等の取扱い</a>を確認し、申し込みに同意します。</span></label>`:''}${error?`<p class="error">${esc(error)}</p>${step===5&&!availabilityLoaded?'<button type="button" class="back" data-act="retrySlots">空き枠を再取得</button>':''}`:''}<div class="actions">${step>0?'<button type="button" class="back" data-act="back">戻る</button>':''}${step===4?'':step===5?(date&&time&&availabilityLoaded&&!takenSlots.has(date+' '+time)?'<button type="button" class="btn" data-act="next">この日時で進む</button>':''):step===6?'<button type="button" class="btn" data-act="next" '+(submitting?'disabled':'')+'>申し込む</button>':'<button type="button" class="btn" data-act="next">次へ</button>'}</div>`;
+ bind();
+}
+function trackScreenOnce(){
+ if(step!==lastTrackedScreen){lastTrackedScreen=step;
+  const event=step===5?'booking_step_view':step===6?'application_step_view':'';
+  if(event&&typeof window.gtag==='function')window.gtag('event',event);
+ }
+}
+let lastTrackedScreen=-1;
+function captureContact(){name=document.querySelector('#person')?.value||name;phone=document.querySelector('#phone')?.value||phone;consented=!!document.querySelector('#consent')?.checked;}
+async function advance(){error='';
+ if(submitting)return;
+ if(step<5){if(qs[step].multiple?!Array.isArray(answers[step])||!answers[step].length:!answers[step]){error='回答を選択してください。';render();return;}if(!eventStepSet.has(step)){track('question_answer',{step:step+1});eventStepSet.add(step);}if(step===4)trackMetaQuestionsCompleteOnce();step++;render();if(step===5)fetchAvailability();return;}
+ if(step===5){if(!(date&&time)){error='希望する日時を選択してください。';render();return;}if(!availabilityLoaded||takenSlots.has(date+' '+time)){error='空き枠を再度確認してください。';render();return;}selection='booked';step=6;render();return;}
+ if(step===6){captureContact();name=name.trim();phone=phone.replace(/[^0-9]/g,'');
+ if(!/^[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}A-Za-z\s\u3000\u30fc\u3005\u3006\u3007]+$/u.test(name))error='お名前は漢字・ひらがな・カタカナ・ローマ字で入力してください（記号・数字不可）。';
+ else if(!/^0\d{9,10}$/.test(phone))error='正しい電話番号を入力してください。';
+ else if(!consented)error='個人情報等の取扱いへの同意が必要です。';
+ if(error){render();return;}await sendFinalBooking();
+ }
+}
+async function sendFinalBooking(){
+ if(submitting)return;
+ submitting=true;error='';render();
+ requestId=requestId||(crypto.randomUUID?.()||('req-'+Date.now()+'-'+Math.random().toString(36).slice(2)));
+ remember();
+ const identity=await getGa4Identity();
+ const payload={kind:'booking',requestId,service:'CareerPort',answers:qs.map((q,i)=>({question:q.title,answer:Array.isArray(answers[i])?answers[i].join('、'):(answers[i]||'')})),name,phone,bookingType:'weekday',bookingDate:date,bookingTime:time,consent:true,submittedAt:new Date().toISOString(),source:{...sourceData(),...identity}};
+ try{
+  const result=await submitBooking(payload);
+  if(result.ok!==true)throw new Error(result.message||'BOOKING_ERROR');
+  finished=true;
+  track('contact_completed');
+  track('booking_complete',{bookingType:'weekday'});
+ }catch(err){
+  const msg=String(err.message||'');
+  if(msg.includes('SLOT_TAKEN')||msg.includes('INVALID_SLOT')){
+    error='選択した日時は予約できなくなりました。空き枠を再取得してください。';
+    step=5;date='';time='';selection='pending';availabilityLoaded=false;takenSlots.clear();requestId='';
+    submitting=false;render();fetchAvailability();return;
+  }
+  error='予約の確定を確認できませんでした。通信状況を確認して再度お試しください。';
+  console.error('CareerPort booking error',err);
+ }
+ submitting=false;render();
 }
 
 function bind(){
-  app.querySelectorAll('[data-option]').forEach(el=>el.addEventListener('click',()=>{values[step]=qs[step].options[Number(el.dataset.option)];if(!formStarted){formStarted=true;track('form_start');trackMetaFormStartOnce();}if(!eventStepSet.has(step)){track('question_answer',{step:step+1});eventStepSet.add(step)}error='';step++;view()}));
-  app.querySelectorAll('[data-multi]').forEach(el=>el.addEventListener('click',()=>{const option=qs[step].options[Number(el.dataset.multi)],unknown='まだ決まっていない';let selected=Array.isArray(values[step])?[...values[step]]:[];if(option===unknown){selected=selected.includes(unknown)?[]:[unknown]}else{selected=selected.filter(x=>x!==unknown);selected=selected.includes(option)?selected.filter(x=>x!==option):[...selected,option]}values[step]=selected;if(!formStarted){formStarted=true;track('form_start');trackMetaFormStartOnce();}error='';view()}));
-  app.querySelector('#consent')?.addEventListener('change',e=>{consented=e.target.checked});
-  app.querySelector('#age')?.addEventListener('change',e=>{values[4]=e.target.value;if(e.target.value){if(!eventStepSet.has(4)){track('question_answer',{step:5});eventStepSet.add(4)}error='';trackMetaQuestionsCompleteOnce();step=5;view()}});
-  app.querySelectorAll('[data-daytype]').forEach(el=>el.addEventListener('click',()=>{dayType=el.dataset.daytype;band='';date='';time='';error='';view()}));
-  app.querySelectorAll('[data-band]').forEach(el=>el.addEventListener('click',()=>{band=el.dataset.band;date='';time='';error='';view()}));
-  app.querySelectorAll('[data-date]').forEach(el=>el.addEventListener('click',()=>{date=el.dataset.date;time='';view()}));
-  app.querySelectorAll('[data-time]').forEach(el=>el.addEventListener('click',()=>{time=el.dataset.time;view()}));
-  app.querySelectorAll('[data-act]').forEach(el=>el.addEventListener('click',()=>{const a=el.dataset.act;if(a==='next')next();if(a==='top')resetToTop();if(a==='chooseSlot'){step=6;mode='weekday';dayType='weekday';band='';date='';time='';error='';if(!availabilityLoaded&&!availabilityLoading)fetchAvailability();view();}if(a==='back'){if(step===6&&applicationReceived){step=5;error='';view();return;}if(step===5){name=document.querySelector('#person')?.value||name;phone=document.querySelector('#phone')?.value||phone;}step=Math.max(0,step-1);error='';view();}if(a==='retrySlots'){error='';availabilityLoaded=false;fetchAvailability();view();}}));
+ app.querySelectorAll('[data-option]').forEach(el=>el.addEventListener('click',()=>{answers[step]=qs[step].options[Number(el.dataset.option)];if(!formStarted){formStarted=true;track('form_start');trackMetaFormStartOnce();}if(!eventStepSet.has(step)){track('question_answer',{step:step+1});eventStepSet.add(step);}step++;error='';render();}));
+ app.querySelectorAll('[data-multi]').forEach(el=>el.addEventListener('click',()=>{const option=qs[step].options[Number(el.dataset.multi)],unknown='まだ決まっていない';let chosen=Array.isArray(answers[step])?[...answers[step]]:[];if(option===unknown){chosen=chosen.includes(unknown)?[]:[unknown];}else{chosen=chosen.filter(x=>x!==unknown);chosen=chosen.includes(option)?chosen.filter(x=>x!==option):[...chosen,option];}answers[step]=chosen;if(!formStarted){formStarted=true;track('form_start');trackMetaFormStartOnce();}error='';render();}));
+ app.querySelector('#age')?.addEventListener('change',e=>{answers[4]=e.target.value;if(e.target.value){if(!eventStepSet.has(4)){track('question_answer',{step:5});eventStepSet.add(4);}trackMetaQuestionsCompleteOnce();step=5;error='';render();fetchAvailability();}});
+ app.querySelectorAll('[data-daytype]').forEach(el=>el.addEventListener('click',()=>{dayType=el.dataset.daytype;band='';clearDate();render();}));
+ app.querySelectorAll('[data-band]').forEach(el=>el.addEventListener('click',()=>{band=el.dataset.band;clearDate();render();}));
+ app.querySelectorAll('[data-date]').forEach(el=>el.addEventListener('click',()=>{date=el.dataset.date;time='';selection='pending';render();}));
+ app.querySelectorAll('[data-time]').forEach(el=>el.addEventListener('click',()=>{time=el.dataset.time;render();}));
+ app.querySelectorAll('[data-act]').forEach(el=>el.addEventListener('click',()=>{const a=el.dataset.act;if(a==='top')resetToTop();else if(a==='next')advance();else if(a==='retrySlots'){error='';availabilityLoaded=false;fetchAvailability();render();}else if(a==='back'){if(step===6){captureContact();step=5;}else step=Math.max(0,step-1);error='';render();}}));
+ 
 }
 
-// delegate week navigation separately to avoid primary "next" button collision
-view();if(step===6&&!finished&&applicationReceived&&!availabilityLoaded&&mode==='weekday')fetchAvailability();
+window.addEventListener('pagehide',()=>{if(step===6)captureContact();remember();});
+track('lp_view');
+render();
+if(step===5||step===6)fetchAvailability();
 })();
 </script></body></html>
